@@ -1,0 +1,55 @@
+
+
+name: Build SwimEase Customer APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.50.1'
+          cache: true
+
+      - name: Detect Flutter project folder
+        id: project
+        run: |
+          if [ -f pubspec.yaml ]; then
+            echo "dir=." >> "$GITHUB_OUTPUT"
+          elif [ -f fron-end/pubspec.yaml ]; then
+            echo "dir=fron-end" >> "$GITHUB_OUTPUT"
+          else
+            echo "Flutter project pubspec.yaml tidak ditemukan"
+            exit 1
+          fi
+
+      - name: Install dependencies
+        working-directory: ${{ steps.project.outputs.dir }}
+        run: flutter pub get
+
+      - name: Build Release APK
+        working-directory: ${{ steps.project.outputs.dir }}
+        run: flutter build apk --release --dart-define=API_BASE_URL=https://backend-project-desember-2026-s5w8.vercel.app/api
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: SwimEase-Customer-APK
+          path: ${{ steps.project.outputs.dir }}/build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
+          retention-days: 7
