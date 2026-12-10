@@ -31,9 +31,9 @@ class TicketsScreen extends StatefulWidget {
 
 class _TicketsScreenState extends State<TicketsScreen> {
   static const _sorts = [
-    ('Terbaru', '-createdAt'),
-    ('Termurah', 'price'),
-    ('Termahal', '-price'),
+    ('Newest', '-createdAt'),
+    ('Cheapest', 'price'),
+    ('Most expensive', '-price'),
     ('A–Z', 'name'),
   ];
   static const _limit = 12;
@@ -155,10 +155,10 @@ class _TicketsScreenState extends State<TicketsScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Beli Tiket',
+                    Text('Buy Tickets',
                         style: TextStyle(fontSize: 28, fontWeight: FontWeight.w800, color: AppColors.ink)),
                     SizedBox(height: 2),
-                    Text('Pilih tiket, tanggal, dan sesi kunjungan.',
+                    Text('Choose a ticket, date, and visit session.',
                         style: TextStyle(fontSize: 13.5, color: AppColors.textSecondary)),
                   ],
                 ),
@@ -227,17 +227,17 @@ class _TicketsScreenState extends State<TicketsScreen> {
     if (_error != null) {
       return StateMessage(
         icon: Icons.wifi_off_rounded,
-        title: 'Gagal memuat tiket',
+        title: 'Failed to load tickets',
         message: _error,
-        actionLabel: 'Coba lagi',
+        actionLabel: 'Try again',
         onAction: () => _load(reset: true),
       );
     }
     if (_items.isEmpty) {
       return StateMessage(
         icon: Icons.search_off_rounded,
-        title: 'Tiket tidak ditemukan',
-        message: 'Coba ubah kata kunci atau filter.',
+        title: 'No tickets found',
+        message: 'Try changing the keyword or filter.',
         actionLabel: _filters.count > 0 ? 'Reset filter' : null,
         onAction: () {
           setState(() => _filters = const _Filters());
@@ -306,7 +306,7 @@ class _SearchBar extends StatelessWidget {
               onChanged: onChanged,
               textInputAction: TextInputAction.search,
               decoration: const InputDecoration(
-                hintText: 'Cari tiket…',
+                hintText: 'Search tickets…',
                 isDense: true,
                 filled: false,
                 border: InputBorder.none,
@@ -499,7 +499,7 @@ class _TicketRow extends StatelessWidget {
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
-                          soldOut ? 'Habis' : 's/d ${Fmt.dateLong(ticket.validUntil)}',
+                          soldOut ? 'Sold out' : 'until ${Fmt.dateLong(ticket.validUntil)}',
                           textAlign: TextAlign.right,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
@@ -579,19 +579,19 @@ class _FilterSheetState extends State<_FilterSheet> {
               const Text('Filter',
                   style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: AppColors.ink)),
               const SizedBox(height: 18),
-              const Text('Kategori', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
+              const Text('Category', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
               const SizedBox(height: 10),
               Wrap(
                 spacing: 8,
                 runSpacing: 8,
                 children: [
-                  _ChoiceChip(label: 'Semua', selected: _cat == null, onTap: () => setState(() => _cat = null)),
+                  _ChoiceChip(label: 'All', selected: _cat == null, onTap: () => setState(() => _cat = null)),
                   for (final c in widget.cats)
                     _ChoiceChip(label: c.name, selected: _cat == c.id, onTap: () => setState(() => _cat = c.id)),
                 ],
               ),
               const SizedBox(height: 20),
-              const Text('Rentang harga', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
+              const Text('Price range', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
               const SizedBox(height: 10),
               Row(
                 children: [
@@ -599,7 +599,7 @@ class _FilterSheetState extends State<_FilterSheet> {
                     child: TextField(
                       controller: _min,
                       keyboardType: TextInputType.number,
-                      decoration: const InputDecoration(labelText: 'Harga min', prefixText: 'Rp '),
+                      decoration: const InputDecoration(labelText: 'Min price', prefixText: 'Rp '),
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -607,7 +607,7 @@ class _FilterSheetState extends State<_FilterSheet> {
                     child: TextField(
                       controller: _max,
                       keyboardType: TextInputType.number,
-                      decoration: const InputDecoration(labelText: 'Harga maks', prefixText: 'Rp '),
+                      decoration: const InputDecoration(labelText: 'Max price', prefixText: 'Rp '),
                     ),
                   ),
                 ],
@@ -620,7 +620,7 @@ class _FilterSheetState extends State<_FilterSheet> {
                     child: const Text('Reset'),
                   ),
                   const SizedBox(width: 8),
-                  Expanded(child: GradientButton(label: 'Terapkan', onPressed: _apply)),
+                  Expanded(child: GradientButton(label: 'Apply', onPressed: _apply)),
                 ],
               ),
             ],

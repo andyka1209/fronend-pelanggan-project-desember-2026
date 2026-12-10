@@ -4,7 +4,8 @@ import '../config/app_theme.dart';
 import '../utils/format.dart';
 import 'motion.dart';
 
-// Deretan tanggal yang bisa digeser; yang terpilih berwarna gradasi biru.
+// Deretan tanggal yang bisa digeser. Terpotong rapi di tepi areanya;
+// yang terpilih berwarna biru solid (tanpa bayangan).
 class DayStrip extends StatelessWidget {
   final List<DateTime> days;
   final DateTime? selected;
@@ -18,7 +19,7 @@ class DayStrip extends StatelessWidget {
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         physics: const BouncingScrollPhysics(),
-        clipBehavior: Clip.none,
+        clipBehavior: Clip.hardEdge,
         itemCount: days.length,
         separatorBuilder: (_, __) => const SizedBox(width: 10),
         itemBuilder: (_, i) {
@@ -43,26 +44,23 @@ class _DayChip extends StatelessWidget {
     final sub = selected ? Colors.white.withValues(alpha: 0.85) : AppColors.textSecondary;
     return Pressable(
       onTap: onTap,
-      scale: 0.94,
+      semanticLabel: Fmt.dateLong(Fmt.ymd(day)),
+      scale: 0.96,
       child: AnimatedContainer(
-        duration: const Duration(milliseconds: 280),
+        duration: const Duration(milliseconds: 220),
         curve: Curves.easeOutCubic,
         width: 62,
         decoration: BoxDecoration(
-          gradient: selected ? AppColors.action : null,
-          color: selected ? null : Colors.white,
-          borderRadius: BorderRadius.circular(20),
-          border: selected ? null : Border.all(color: AppColors.line),
-          boxShadow: selected
-              ? [BoxShadow(color: AppColors.pool.withValues(alpha: 0.32), blurRadius: 14, offset: const Offset(0, 6))]
-              : null,
+          color: selected ? AppColors.pool : Colors.white,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: selected ? AppColors.pool : AppColors.line),
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(Fmt.dayShort(day), style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w600, color: sub)),
             const SizedBox(height: 2),
-            Text('${day.day}', style: TextStyle(fontSize: 21, fontWeight: FontWeight.w800, color: fg)),
+            Text('${day.day}', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: fg)),
             const SizedBox(height: 2),
             Text(Fmt.monthShort(day), style: TextStyle(fontSize: 11.5, color: sub)),
           ],

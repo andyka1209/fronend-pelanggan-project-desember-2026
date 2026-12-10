@@ -80,13 +80,18 @@ class SoftCard extends StatelessWidget {
         border: flat ? Border.all(color: AppColors.line) : null,
         boxShadow: flat ? AppColors.cardShadow : AppColors.softShadow,
       ),
-      child: Material(
-        color: Colors.transparent,
+      // Isi kartu di-clip: kalau tidak, tinta InkWell (ripple) tercetak di atas
+      // isi kartu dan area sentuh ikut keluar dari sudut membulat.
+      child: ClipRRect(
         borderRadius: radius,
-        child: InkWell(
+        child: Material(
+          color: Colors.transparent,
           borderRadius: radius,
-          onTap: onTap,
-          child: Padding(padding: padding, child: child),
+          child: InkWell(
+            borderRadius: radius,
+            onTap: onTap,
+            child: Padding(padding: padding, child: child),
+          ),
         ),
       ),
     );
@@ -212,28 +217,28 @@ class _AppTextFieldState extends State<AppTextField> {
 String statusLabel(String status) {
   switch (status.toLowerCase()) {
     case 'paid':
-      return 'Lunas';
+      return 'Paid';
     case 'pending':
     case 'pending_payment':
-      return 'Menunggu bayar';
+      return 'Awaiting payment';
     case 'used':
-      return 'Terpakai';
+      return 'Used';
     case 'completed':
-      return 'Selesai';
+      return 'Completed';
     case 'expired':
-      return 'Kedaluwarsa';
+      return 'Expired';
     case 'cancelled':
-      return 'Dibatalkan';
+      return 'Cancelled';
     case 'requested':
-      return 'Menunggu persetujuan';
+      return 'Awaiting approval';
     case 'approved':
-      return 'Disetujui';
+      return 'Approved';
     case 'rejected':
-      return 'Ditolak';
+      return 'Rejected';
     case 'refunded':
-      return 'Dana dikembalikan';
+      return 'Refunded';
     case 'failed':
-      return 'Gagal';
+      return 'Failed';
     default:
       return status;
   }

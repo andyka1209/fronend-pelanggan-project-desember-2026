@@ -50,7 +50,7 @@ class ProfileService {
     } catch (_) {
       throw const ApiException(
         code: 'NETWORK_ERROR',
-        message: 'Gagal mengunggah foto. Periksa koneksi lalu coba lagi.',
+        message: 'Failed to upload photo. Check your connection and try again.',
       );
     }
 
@@ -61,7 +61,7 @@ class ProfileService {
     }
     throw const ApiException(
       code: 'UPLOAD_FAILED',
-      message: 'Server tidak mengembalikan URL foto.',
+      message: 'The server did not return a photo URL.',
     );
   }
 }

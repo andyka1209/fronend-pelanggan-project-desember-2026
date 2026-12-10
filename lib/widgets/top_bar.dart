@@ -17,7 +17,7 @@ class PageTopBar extends StatelessWidget {
         children: [
           Pressable(
             scale: 0.9,
-            semanticLabel: 'Kembali',
+            semanticLabel: 'Back',
             onTap: () => Navigator.of(context).pop(),
             child: Container(
               width: 44,

@@ -29,7 +29,7 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   void initState() {
     super.initState();
-    if (widget.sessionExpired) _error = 'Sesi berakhir. Silakan masuk kembali.';
+    if (widget.sessionExpired) _error = 'Your session has expired. Please sign in again.';
   }
 
   @override
@@ -65,7 +65,7 @@ class _LoginScreenState extends State<LoginScreen> {
         _password.clear();
         _error = null;
       });
-      showSnack(context, 'Akun berhasil dibuat. Silakan masuk.');
+      showSnack(context, 'Account created. Please sign in.');
     }
   }
 
@@ -102,7 +102,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         FadeSlideIn(
                           index: 2,
                           distance: 14,
-                          child: Text('Tiket masuk dan sewa kolam renang',
+                          child: Text('Entry tickets and pool rental',
                               style: TextStyle(fontSize: 13.5, color: Colors.white.withValues(alpha: 0.85))),
                         ),
                       ],
@@ -126,10 +126,10 @@ class _LoginScreenState extends State<LoginScreen> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('Masuk',
+                            Text('Sign in',
                                 style: TextStyle(fontSize: 26, fontWeight: FontWeight.w800, color: AppColors.ink)),
                             SizedBox(height: 4),
-                            Text('Masuk ke akun SwimEase kamu.',
+                            Text('Sign in to your SwimEase account.',
                                 style: TextStyle(fontSize: 14, color: AppColors.textSecondary)),
                           ],
                         ),
@@ -160,7 +160,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           password: true,
                           action: TextInputAction.done,
                           onSubmitted: (_) => _submit(),
-                          validator: (v) => (v ?? '').isEmpty ? 'Password wajib diisi' : null,
+                          validator: (v) => (v ?? '').isEmpty ? 'Password is required' : null,
                           autofillHints: const [AutofillHints.password],
                         ),
                       ),
@@ -168,7 +168,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       FadeSlideIn(
                         index: 6,
                         distance: 18,
-                        child: GradientButton(label: 'Masuk', loading: _loading, onPressed: _submit),
+                        child: GradientButton(label: 'Sign in', loading: _loading, onPressed: _submit),
                       ),
                       const SizedBox(height: 18),
                       FadeSlideIn(
@@ -177,9 +177,9 @@ class _LoginScreenState extends State<LoginScreen> {
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            const Text('Belum punya akun?',
+                            const Text('Don\'t have an account?',
                                 style: TextStyle(color: AppColors.textSecondary)),
-                            TextButton(onPressed: _openRegister, child: const Text('Daftar')),
+                            TextButton(onPressed: _openRegister, child: const Text('Sign up')),
                           ],
                         ),
                       ),

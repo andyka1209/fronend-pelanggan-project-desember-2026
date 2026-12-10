@@ -40,7 +40,7 @@ class _PoolRentalScreenState extends State<PoolRentalScreen> {
       _tab = 1;
       _gen++;
     });
-    showSnack(context, 'Pengajuan terkirim. Admin akan segera meninjaunya.');
+    showSnack(context, 'Request sent. The admin will review it shortly.');
   }
 
   @override
@@ -68,11 +68,11 @@ class _PoolRentalScreenState extends State<PoolRentalScreen> {
                       const Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('Sewa kolam',
+                          Text('Pool rental',
                               style: TextStyle(
                                   fontSize: 22, letterSpacing: -0.2, fontWeight: FontWeight.w700, color: Colors.white)),
                           SizedBox(height: 4),
-                          Text('Untuk acara atau kebutuhan pribadi, seluruh kolam per sesi.',
+                          Text('For events or private use — the whole pool per session.',
                               style: TextStyle(fontSize: 13, height: 1.4, color: Color(0xE6FFFFFF))),
                         ],
                       ),
@@ -85,7 +85,7 @@ class _PoolRentalScreenState extends State<PoolRentalScreen> {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: Segmented(
-                labels: const ['Ajukan sewa', 'Pengajuan saya'],
+                labels: const ['Request rental', 'My requests'],
                 index: _tab,
                 onChanged: (i) => setState(() => _tab = i),
               ),

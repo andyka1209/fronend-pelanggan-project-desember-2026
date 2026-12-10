@@ -2,7 +2,7 @@
 class PoolInfo {
   static const String address = ''; // contoh: 'Jl. Contoh No. 1, Kota Contoh'
   static const String contactName = ''; // nama pengelola; kosong = pakai 'Pengelola kolam'
-  static const String contactRole = 'Pengelola kolam';
+  static const String contactRole = 'Pool manager';
   // Nomor dalam format internasional tanpa tanda +, mis. 6281234567890
   static const String contactPhone = '';
 

@@ -45,7 +45,7 @@ class MyTicket {
     return MyTicket(
       code: code.isEmpty ? null : code,
       status: str(j['status']),
-      ticketName: str(j['ticketName'], 'Tiket'),
+      ticketName: str(j['ticketName'], 'Ticket'),
       orderCode: str(j['orderCode']),
       bookingCode: str(j['bookingCode']),
       visitDate: str(j['visitDate']),

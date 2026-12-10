@@ -27,16 +27,14 @@ class _NavItem {
 
 class _MainShellState extends State<MainShell> {
   static const _items = [
-    _NavItem('Beranda', Icons.home_outlined, Icons.home_rounded),
-    _NavItem('Tiket', Icons.explore_outlined, Icons.explore_rounded),
-    _NavItem('Sewa', Icons.pool_outlined, Icons.pool_rounded),
-    _NavItem('Tiket Saya', Icons.local_activity_outlined, Icons.local_activity_rounded),
-    _NavItem('Profil', Icons.person_outline_rounded, Icons.person_rounded),
+    _NavItem('Home', Icons.home_outlined, Icons.home_rounded),
+    _NavItem('Tickets', Icons.explore_outlined, Icons.explore_rounded),
+    _NavItem('Rental', Icons.pool_outlined, Icons.pool_rounded),
+    _NavItem('My Tickets', Icons.local_activity_outlined, Icons.local_activity_rounded),
+    _NavItem('Profile', Icons.person_outline_rounded, Icons.person_rounded),
   ];
 
   int _index = 0;
-  // Tab dibangun saat pertama dibuka, lalu state-nya dipertahankan.
-  final Set<int> _visited = {0};
 
   // Dibunyikan tiap tab dibuka supaya halaman itu memuat ulang.
   final _myTicketsTick = ValueNotifier<int>(0);
@@ -57,10 +55,7 @@ class _MainShellState extends State<MainShell> {
   }
 
   void _select(int i) {
-    setState(() {
-      _index = i;
-      _visited.add(i);
-    });
+    setState(() => _index = i);
     if (i == 2) _poolTick.value++;
     if (i == 3) _myTicketsTick.value++;
   }
@@ -84,31 +79,13 @@ class _MainShellState extends State<MainShell> {
   Widget build(BuildContext context) {
     return Scaffold(
       extendBody: true, // konten tampak di balik nav kaca
-      body: Stack(
-        children: [
-          for (var i = 0; i < _items.length; i++)
-            if (_visited.contains(i))
-              Positioned.fill(
-                key: ValueKey(i),
-                child: IgnorePointer(
-                  ignoring: i != _index,
-                  child: TickerMode(
-                    enabled: i == _index,
-                    child: AnimatedOpacity(
-                      opacity: i == _index ? 1 : 0,
-                      duration: const Duration(milliseconds: 260),
-                      curve: Curves.easeOut,
-                      child: AnimatedScale(
-                        scale: i == _index ? 1 : 0.985,
-                        duration: const Duration(milliseconds: 320),
-                        curve: Curves.easeOutCubic,
-                        child: _page(i),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-        ],
+      // Hanya tab aktif yang dibangun. Tiap tab punya key sendiri supaya route
+      // & state-nya dibuang saat pindah tab, lalu disegarkan saat dibuka lagi.
+      // (Semua tab dulu ditumpuk di Stack dengan opacity 0; di Chrome tumpukan
+      // itu membuat tab lain tidak tampil lagi setelah tab Profil dibuka.)
+      body: KeyedSubtree(
+        key: ValueKey('tab-$_index'),
+        child: _page(_index),
       ),
       bottomNavigationBar: SafeArea(
         child: Padding(

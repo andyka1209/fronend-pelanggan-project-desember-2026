@@ -68,8 +68,8 @@ Future<bool> confirmDialog(
   BuildContext context, {
   required String title,
   required String message,
-  String confirmLabel = 'Ya',
-  String cancelLabel = 'Batal',
+  String confirmLabel = 'Yes',
+  String cancelLabel = 'Cancel',
   bool danger = false,
 }) async {
   final result = await showDialog<bool>(

@@ -28,9 +28,9 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   // Label chip -> parameter sort backend.
   static const _chips = [
-    ('Semua', '-createdAt'),
-    ('Termurah', 'price'),
-    ('Termahal', '-price'),
+    ('All', '-createdAt'),
+    ('Cheapest', 'price'),
+    ('Most expensive', '-price'),
     ('A–Z', 'name'),
   ];
 
@@ -99,6 +99,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: FadeSlideIn(
                   child: _TopBar(
                     name: name,
+                    onProfile: () => widget.onGoTab(4),
                     onBell: () async {
                       await Navigator.of(context).push(
                         smoothRoute<void>(NotificationsScreen(onGoTab: widget.onGoTab)),
@@ -138,8 +139,8 @@ class _HomeScreenState extends State<HomeScreen> {
               child: FadeSlideIn(
                 index: 3,
                 child: SectionHeader(
-                  'Pilihan tiket',
-                  actionLabel: 'Lihat semua',
+                  'Ticket picks',
+                  actionLabel: 'View all',
                   onAction: () => widget.onGoTab(1),
                 ),
               ),
@@ -156,13 +157,13 @@ class _HomeScreenState extends State<HomeScreen> {
                     if (snap.connectionState != ConnectionState.done) return const _TicketSkeleton();
                     if (snap.hasError) {
                       return _InlineError(
-                        message: snap.error is Exception ? snap.error.toString() : 'Gagal memuat tiket.',
+                        message: snap.error is Exception ? snap.error.toString() : 'Failed to load tickets.',
                         onRetry: _retryTickets,
                       );
                     }
                     final items = snap.data ?? const <TicketItem>[];
                     if (items.isEmpty) {
-                      return const _InlineEmpty('Belum ada tiket yang berlaku hari ini.');
+                      return const _InlineEmpty('No tickets are available today.');
                     }
                     return _TicketGrid(
                       items: items,
@@ -184,32 +185,43 @@ class _HomeScreenState extends State<HomeScreen> {
 // ---------------------------------------------------------------------------
 class _TopBar extends StatelessWidget {
   final String name;
+  final VoidCallback onProfile;
   final VoidCallback onBell;
-  const _TopBar({required this.name, required this.onBell});
+  const _TopBar({required this.name, required this.onProfile, required this.onBell});
 
   @override
   Widget build(BuildContext context) {
     return Row(
       children: [
-        UserAvatar(user: AuthService.currentUser, size: 46),
+        // Avatar bisa diketuk: langsung ke tab Profil (tidak perlu lewat nav).
+        Pressable(
+          onTap: onProfile,
+          scale: 0.92,
+          semanticLabel: 'Open profile',
+          child: UserAvatar(user: AuthService.currentUser, size: 46),
+        ),
         const SizedBox(width: 12),
         Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Text('Halo,',
-                  style: TextStyle(fontSize: 12, color: AppColors.textSecondary)),
-              Text(name,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: AppColors.ink)),
-            ],
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: onProfile,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text('Hello,',
+                    style: TextStyle(fontSize: 12, color: AppColors.textSecondary)),
+                Text(name,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: AppColors.ink)),
+              ],
+            ),
           ),
         ),
         Pressable(
           onTap: onBell,
           scale: 0.9,
-          semanticLabel: 'Notifikasi',
+          semanticLabel: 'Notifications',
           child: Stack(
             clipBehavior: Clip.none,
             children: [
@@ -305,7 +317,7 @@ class _HeroOverlay extends StatelessWidget {
                             style: const TextStyle(
                                 fontSize: 44, height: 1, letterSpacing: -1, fontWeight: FontWeight.w700, color: Colors.white)),
                         const SizedBox(height: 4),
-                        Text(n == null ? (s.hasError ? 'Gagal memuat sesi' : 'Memuat sesi…') : 'sesi hari ini',
+                        Text(n == null ? (s.hasError ? 'Failed to load sessions' : 'Loading sessions…') : 'sessions today',
                             style: TextStyle(fontSize: 13.5, letterSpacing: 0.2, color: Colors.white.withValues(alpha: 0.92))),
                       ],
                     );
@@ -340,7 +352,7 @@ class _HeroOverlay extends StatelessWidget {
                   const Icon(Icons.search_rounded, color: AppColors.textSecondary),
                   const SizedBox(width: 10),
                   const Expanded(
-                    child: Text('Cari tiket atau sesi…',
+                    child: Text('Search tickets or sessions…',
                         style: TextStyle(fontSize: 14, color: AppColors.textSecondary)),
                   ),
                   Container(
@@ -442,7 +454,7 @@ class _Categories extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: Row(
                 children: [
-                  const Expanded(child: SectionTitle('Jelajah kategori')),
+                  const Expanded(child: SectionTitle('Browse categories')),
                 ],
               ),
             ),
@@ -735,7 +747,7 @@ class _InlineError extends StatelessWidget {
           Expanded(
             child: Text(message, style: const TextStyle(fontSize: 13, color: AppColors.textSecondary)),
           ),
-          TextButton(onPressed: onRetry, child: const Text('Coba lagi')),
+          TextButton(onPressed: onRetry, child: const Text('Try again')),
         ],
       ),
     );

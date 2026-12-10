@@ -130,14 +130,14 @@ class AuthService {
     if (data is! Map<String, dynamic>) {
       throw const ApiException(
         code: 'UNKNOWN',
-        message: 'Respons login tidak valid.',
+        message: 'Invalid login response.',
       );
     }
     final token = data['accessToken']?.toString() ?? '';
     if (token.isEmpty) {
       throw const ApiException(
         code: 'UNKNOWN',
-        message: 'Respons login tidak valid.',
+        message: 'Invalid login response.',
       );
     }
     await ApiService.saveToken(token);

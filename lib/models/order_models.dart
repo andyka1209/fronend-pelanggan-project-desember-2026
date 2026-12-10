@@ -25,13 +25,13 @@ class PaymentInfo {
   String get methodLabel {
     switch (method) {
       case 'bank_transfer':
-        return 'Transfer bank';
+        return 'Bank transfer';
       case 'e_wallet':
         return 'E-wallet';
       case 'card':
-        return 'Kartu';
+        return 'Card';
       case 'cash':
-        return 'Tunai';
+        return 'Cash';
       default:
         return method.isEmpty ? '-' : method;
     }

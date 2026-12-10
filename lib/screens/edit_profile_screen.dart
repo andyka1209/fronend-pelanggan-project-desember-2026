@@ -60,7 +60,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
         imageQuality: 85,
       );
     } catch (_) {
-      if (mounted) showSnack(context, 'Galeri tidak bisa dibuka', error: true);
+      if (mounted) showSnack(context, 'Could not open the gallery', error: true);
       return;
     }
     if (picked == null || !mounted) return;
@@ -78,7 +78,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
         mimeType: mime,
       );
       await AuthService.updateProfile({'avatarUrl': url});
-      if (mounted) showSnack(context, 'Foto profil diperbarui');
+      if (mounted) showSnack(context, 'Profile photo updated');
     } on ApiException catch (e) {
       if (mounted) setState(() => _error = e.displayMessage);
     } finally {
@@ -98,9 +98,9 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     if (_uploadingPhoto || _busy) return;
     final yes = await confirmDialog(
       context,
-      title: 'Hapus foto profil?',
-      message: 'Avatar akan kembali menampilkan inisial namamu.',
-      confirmLabel: 'Hapus',
+      title: 'Remove profile photo?',
+      message: 'The avatar will show your name initial again.',
+      confirmLabel: 'Remove',
       danger: true,
     );
     if (!yes || !mounted) return;
@@ -108,7 +108,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     setState(() => _uploadingPhoto = true);
     try {
       await AuthService.updateProfile({'avatarUrl': null});
-      if (mounted) showSnack(context, 'Foto profil dihapus');
+      if (mounted) showSnack(context, 'Profile photo removed');
     } on ApiException catch (e) {
       if (mounted) setState(() => _error = e.displayMessage);
     } finally {
@@ -140,7 +140,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     }
 
     if (changes.isEmpty) {
-      showSnack(context, 'Tidak ada perubahan');
+      showSnack(context, 'No changes');
       return;
     }
 
@@ -151,7 +151,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     try {
       await AuthService.updateProfile(changes);
       if (!mounted) return;
-      showSnack(context, 'Profil diperbarui');
+      showSnack(context, 'Profile updated');
       Navigator.of(context).pop();
     } on ApiException catch (e) {
       if (mounted) setState(() => _error = e.displayMessage);
@@ -168,7 +168,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
         child: SafeArea(
           child: Column(
             children: [
-              const PageTopBar(title: 'Edit profil'),
+              const PageTopBar(title: 'Edit profile'),
               Expanded(
                 child: SingleChildScrollView(
                   physics: const BouncingScrollPhysics(),
@@ -185,7 +185,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                 Pressable(
                                   onTap: _pickPhoto,
                                   scale: 0.95,
-                                  semanticLabel: 'Ganti foto profil',
+                                  semanticLabel: 'Change profile photo',
                                   child: Stack(
                                     clipBehavior: Clip.none,
                                     children: [
@@ -257,7 +257,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                         onPressed: _uploadingPhoto
                                             ? null
                                             : _removePhoto,
-                                        child: const Text('Hapus'),
+                                        child: const Text('Remove'),
                                       ),
                                   ],
                                 ),
@@ -327,7 +327,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                         FadeSlideIn(
                           index: 4,
                           child: GradientButton(
-                            label: 'Simpan perubahan',
+                            label: 'Save changes',
                             loading: _busy,
                             onPressed: _uploadingPhoto ? null : _submit,
                           ),
@@ -336,7 +336,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                         FadeSlideIn(
                           index: 5,
                           child: Text(
-                            'Email ${AuthService.currentUser?.email ?? ''} tidak bisa diubah.',
+                            'Email ${AuthService.currentUser?.email ?? ''} cannot be changed.',
                             textAlign: TextAlign.center,
                             style: const TextStyle(
                               fontSize: 12.5,

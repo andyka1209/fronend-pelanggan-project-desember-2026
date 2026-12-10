@@ -103,14 +103,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
                             const SizedBox(height: 12),
                             const FadeSlideIn(
                               distance: 12,
-                              child: Text('Buat akun',
+                              child: Text('Create account',
                                   style: TextStyle(fontSize: 27, fontWeight: FontWeight.w800, color: Colors.white)),
                             ),
                             const SizedBox(height: 4),
                             FadeSlideIn(
                               index: 1,
                               distance: 12,
-                              child: Text('Buat akun untuk mulai memesan.',
+                              child: Text('Create an account to start booking.',
                                   style: TextStyle(fontSize: 13.5, color: Colors.white.withValues(alpha: 0.85))),
                             ),
                           ],
@@ -136,7 +136,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         distance: 18,
                         child: AuthField(
                           controller: _name,
-                          label: 'Nama lengkap',
+                          label: 'Full name',
                           icon: Icons.person_outline_rounded,
                           action: TextInputAction.next,
                           validator: Validators.name,
@@ -163,7 +163,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         distance: 18,
                         child: AuthField(
                           controller: _phone,
-                          label: 'Nomor HP',
+                          label: 'Phone number',
                           icon: Icons.phone_outlined,
                           keyboardType: TextInputType.phone,
                           action: TextInputAction.next,
@@ -177,7 +177,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         distance: 18,
                         child: AuthField(
                           controller: _password,
-                          label: 'Password (min. 8 karakter)',
+                          label: 'Password (min. 8 characters)',
                           icon: Icons.lock_outline_rounded,
                           password: true,
                           action: TextInputAction.next,
@@ -191,19 +191,19 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         distance: 18,
                         child: AuthField(
                           controller: _confirm,
-                          label: 'Ulangi password',
+                          label: 'Repeat password',
                           icon: Icons.lock_reset_rounded,
                           password: true,
                           action: TextInputAction.done,
                           onSubmitted: (_) => _submit(),
-                          validator: (v) => v == _password.text ? null : 'Password tidak sama',
+                          validator: (v) => v == _password.text ? null : 'Passwords do not match',
                         ),
                       ),
                       const SizedBox(height: 24),
                       FadeSlideIn(
                         index: 7,
                         distance: 18,
-                        child: GradientButton(label: 'Daftar', loading: _loading, onPressed: _submit),
+                        child: GradientButton(label: 'Sign up', loading: _loading, onPressed: _submit),
                       ),
                       const SizedBox(height: 14),
                       FadeSlideIn(
@@ -212,9 +212,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            const Text('Sudah punya akun?',
+                            const Text('Already have an account?',
                                 style: TextStyle(color: AppColors.textSecondary)),
-                            TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Masuk')),
+                            TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Sign in')),
                           ],
                         ),
                       ),

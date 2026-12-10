@@ -44,7 +44,7 @@ String _categoryName(List<CategoryItem>? list, String id) {
       if (c.id == id) return c.name;
     }
   }
-  return 'Tiket';
+  return 'Ticket';
 }
 
 class TicketDetailScreen extends StatefulWidget {
@@ -104,8 +104,8 @@ class _TicketDetailScreenState extends State<TicketDetailScreen> {
     final t = widget.ticket;
     final canBook = t.stock > 0 && _days.isNotEmpty;
     final label = canBook
-        ? 'Pesan sekarang'
-        : (t.stock <= 0 ? 'Tiket habis' : 'Tidak berlaku');
+        ? 'Book now'
+        : (t.stock <= 0 ? 'Sold out' : 'Unavailable');
 
     final top = MediaQuery.of(context).padding.top;
     final heroHeight = 340 + top; // foto tetap menutup notch & status bar
@@ -168,14 +168,14 @@ class _TicketDetailScreenState extends State<TicketDetailScreen> {
                 children: [
                   _RoundIcon(
                     icon: Icons.arrow_back_rounded,
-                    semanticLabel: 'Kembali',
+                    semanticLabel: 'Back',
                     onTap: () => Navigator.of(context).pop(),
                   ),
                   const Spacer(),
                   if (t.imageUrl != null)
                     _RoundIcon(
                       icon: Icons.open_in_full_rounded,
-                      semanticLabel: 'Lihat foto penuh',
+                      semanticLabel: 'View full photo',
                       onTap: _openImage,
                     ),
                 ],
@@ -417,7 +417,7 @@ class _StockBadge extends StatelessWidget {
         ),
         const SizedBox(width: 5),
         Text(
-          out ? 'Habis' : '$stock',
+          out ? 'Out' : '$stock',
           style: TextStyle(
             fontSize: 14.5,
             fontWeight: FontWeight.w700,
@@ -427,7 +427,7 @@ class _StockBadge extends StatelessWidget {
         if (!out) ...[
           const SizedBox(width: 4),
           const Text(
-            'tiket tersedia',
+            'tickets available',
             style: TextStyle(fontSize: 13, color: AppColors.textSecondary),
           ),
         ],
@@ -453,7 +453,7 @@ class _Facilities extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const Text(
-          'Fasilitas & ketentuan',
+          'Facilities & rules',
           style: TextStyle(
             fontSize: 15.5,
             fontWeight: FontWeight.w600,
@@ -462,12 +462,12 @@ class _Facilities extends StatelessWidget {
         ),
         const SizedBox(height: 10),
         _CheckRow(
-          'Berlaku',
-          '${Fmt.dateDay(ticket.validFrom)} â€“ ${Fmt.dateDay(ticket.validUntil)}',
+          'Valid',
+          '${Fmt.dateDay(ticket.validFrom)} – ${Fmt.dateDay(ticket.validUntil)}',
         ),
-        _CheckRow('Harga', '${Fmt.rupiah(ticket.price)} per tiket'),
+        _CheckRow('Price', '${Fmt.rupiah(ticket.price)} per ticket'),
         if (days.isNotEmpty) ...[
-          _CheckRow('Sesi tersedia', Fmt.dateDay(days.first)),
+          _CheckRow('Available sessions', Fmt.dateDay(days.first)),
           FutureBuilder<List<ScheduleItem>>(
             future: preview,
             builder: (_, snap) {
@@ -480,7 +480,7 @@ class _Facilities extends StatelessWidget {
               final list = snap.data ?? const <ScheduleItem>[];
               if (snap.hasError || list.isEmpty) {
                 return const _DropRow(
-                  name: 'Belum ada sesi di tanggal ini',
+                  name: 'No sessions on this date',
                   detail: '',
                 );
               }
@@ -490,7 +490,7 @@ class _Facilities extends StatelessWidget {
                     _DropRow(
                       name: s.name,
                       detail:
-                          '${Fmt.time(s.startTime)}â€“${Fmt.time(s.endTime)} Â· sisa ${s.available}',
+                          '${Fmt.time(s.startTime)}–${Fmt.time(s.endTime)} · ${s.available} left',
                     ),
                 ],
               );
@@ -598,9 +598,9 @@ class _RuleChips extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const items = [
-      (Icons.key_rounded, 'Kode unik sekali pakai'),
-      (Icons.event_available_rounded, 'Sesuai tanggal & sesi'),
-      (Icons.payments_outlined, 'Bayar via Midtrans'),
+      (Icons.key_rounded, 'One-time unique code'),
+      (Icons.event_available_rounded, 'Valid on its date & session'),
+      (Icons.payments_outlined, 'Pay via Midtrans'),
     ];
     return SizedBox(
       height: 42,
@@ -753,7 +753,7 @@ class _FooterBar extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 const Text(
-                  'Harga',
+                  'Price',
                   style: TextStyle(
                     fontSize: 12,
                     color: AppColors.textSecondary,
@@ -775,7 +775,7 @@ class _FooterBar extends StatelessWidget {
                     const Padding(
                       padding: EdgeInsets.only(bottom: 3),
                       child: Text(
-                        '/ tiket',
+                        '/ ticket',
                         style: TextStyle(
                           fontSize: 12,
                           color: AppColors.textSecondary,
@@ -958,11 +958,11 @@ class _BookingSheetState extends State<_BookingSheet> {
       final opened =
           url != null &&
           await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
-      if (!opened) notice = 'Halaman pembayaran belum terbuka. Tekan Bayar sekarang untuk membukanya.';
+      if (!opened) notice = 'The payment page did not open. Tap Pay now to open it.';
     } on ApiException catch (e) {
       notice = e.displayMessage;
     } catch (_) {
-      notice = 'Halaman pembayaran belum terbuka. Tekan Bayar sekarang untuk membukanya.';
+      notice = 'The payment page did not open. Tap Pay now to open it.';
     }
 
     if (!mounted) return;
@@ -1001,7 +1001,7 @@ class _BookingSheetState extends State<_BookingSheet> {
                 children: [
                   const Expanded(
                     child: Text(
-                      'Pilih jadwal',
+                      'Choose a schedule',
                       style: TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.w700,
@@ -1026,10 +1026,10 @@ class _BookingSheetState extends State<_BookingSheet> {
                 children: [
                   Row(
                     children: [
-                      const Expanded(child: SectionTitle('Tanggal')),
+                      const Expanded(child: SectionTitle('Date')),
                       IconButton(
                         onPressed: _openCalendar,
-                        tooltip: 'Pilih tanggal lain',
+                        tooltip: 'Pick another date',
                         icon: const Icon(
                           Icons.calendar_month_rounded,
                           color: AppColors.pool,
@@ -1051,7 +1051,7 @@ class _BookingSheetState extends State<_BookingSheet> {
                     ),
                   ),
                   const SizedBox(height: 20),
-                  const SectionTitle('Sesi'),
+                  const SectionTitle('Sessions'),
                   const SizedBox(height: 10),
                   FutureBuilder<List<ScheduleItem>>(
                     key: ValueKey(Fmt.ymd(_date)),
@@ -1069,14 +1069,14 @@ class _BookingSheetState extends State<_BookingSheet> {
                       if (snap.hasError) {
                         return const _SheetNote(
                           icon: Icons.wifi_off_rounded,
-                          text: 'Gagal memuat sesi. Pilih tanggal lagi.',
+                          text: 'Failed to load sessions. Pick a date again.',
                         );
                       }
                       final list = snap.data ?? const <ScheduleItem>[];
                       if (list.isEmpty) {
                         return const _SheetNote(
                           icon: Icons.info_outline_rounded,
-                          text: 'Tidak ada sesi tersedia di tanggal ini.',
+                          text: 'No sessions available on this date.',
                         );
                       }
                       // Sesi yang sudah dipilih tetap bisa diganti tanggal lain,
@@ -1101,14 +1101,14 @@ class _BookingSheetState extends State<_BookingSheet> {
                           if (noPick && list.every((s) => s.available <= 0))
                             const _SheetNote(
                               icon: Icons.air_rounded,
-                              text: 'Semua sesi di tanggal ini sudah penuh.',
+                              text: 'All sessions on this date are full.',
                             ),
                         ],
                       );
                     },
                   ),
                   const SizedBox(height: 14),
-                  const SectionTitle('Jumlah tiket'),
+                  const SectionTitle('Number of tickets'),
                   const SizedBox(height: 10),
                   Row(
                     children: [
@@ -1121,8 +1121,8 @@ class _BookingSheetState extends State<_BookingSheet> {
                       Expanded(
                         child: Text(
                           _session == null
-                              ? 'Pilih sesi dulu.'
-                              : 'Maksimal $_maxQty per pesanan.',
+                              ? 'Choose a session first.'
+                              : 'Max $_maxQty per order.',
                           style: const TextStyle(
                             fontSize: 12.5,
                             color: AppColors.textSecondary,
@@ -1133,7 +1133,7 @@ class _BookingSheetState extends State<_BookingSheet> {
                   ),
                   const SizedBox(height: 14),
                   const Text(
-                    'Kuota ditahan selama batas waktu pembayaran. Pesanan yang tidak dibayar dibatalkan otomatis.',
+                    'Your spot is held until the payment deadline. Unpaid orders are cancelled automatically.',
                     style: TextStyle(
                       fontSize: 12.5,
                       height: 1.4,
@@ -1185,7 +1185,7 @@ class _BookingSheetState extends State<_BookingSheet> {
                         SizedBox(
                           width: 180,
                           child: GradientButton(
-                            label: 'Lanjut bayar',
+                            label: 'Continue to pay',
                             loading: _busy,
                             onPressed: _session == null ? null : _pay,
                           ),
@@ -1292,7 +1292,7 @@ class _SessionTile extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      '${Fmt.time(s.startTime)} â€“ ${Fmt.time(s.endTime)}',
+                      '${Fmt.time(s.startTime)} – ${Fmt.time(s.endTime)}',
                       style: const TextStyle(
                         fontSize: 13,
                         color: AppColors.textSecondary,
@@ -1313,7 +1313,7 @@ class _SessionTile extends StatelessWidget {
                     ),
                   ),
                   const Text(
-                    'sisa kuota',
+                    'spots left',
                     style: TextStyle(
                       fontSize: 11,
                       color: AppColors.textSecondary,
@@ -1380,7 +1380,7 @@ class _QtyStepper extends StatelessWidget {
           Icons.remove_rounded,
           value > 1,
           () => onChanged(value - 1),
-          label: 'Kurangi jumlah',
+          label: 'Decrease quantity',
         ),
         SizedBox(
           width: 52,
@@ -1402,7 +1402,7 @@ class _QtyStepper extends StatelessWidget {
           Icons.add_rounded,
           value < max,
           () => onChanged(value + 1),
-          label: 'Tambah jumlah',
+          label: 'Increase quantity',
         ),
       ],
     );

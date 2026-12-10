@@ -135,8 +135,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     final n = DateTime.now();
     final today = DateTime(n.year, n.month, n.day);
     final diff = today.difference(DateTime(d.year, d.month, d.day)).inDays;
-    if (diff <= 0) return 'Hari ini';
-    if (diff == 1) return 'Kemarin';
+    if (diff <= 0) return 'Today';
+    if (diff == 1) return 'Yesterday';
     return 'Sebelumnya';
   }
 
@@ -164,13 +164,13 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
           child: Column(
             children: [
               PageTopBar(
-                title: 'Notifikasi',
+                title: 'Notifications',
                 trailing: ValueListenableBuilder<int>(
                   valueListenable: NotificationService.unread,
                   builder: (_, n, __) => AnimatedOpacity(
                     duration: const Duration(milliseconds: 250),
                     opacity: n > 0 ? 1 : 0,
-                    child: TextButton(onPressed: n > 0 ? _markAll : null, child: const Text('Tandai semua')),
+                    child: TextButton(onPressed: n > 0 ? _markAll : null, child: const Text('Mark all read')),
                   ),
                 ),
               ),
@@ -196,17 +196,17 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     if (_error != null) {
       return StateMessage(
         icon: Icons.wifi_off_rounded,
-        title: 'Gagal memuat notifikasi',
+        title: 'Failed to load notifications',
         message: _error,
-        actionLabel: 'Coba lagi',
+        actionLabel: 'Try again',
         onAction: () => _load(reset: true),
       );
     }
     if (_items.isEmpty) {
       return const StateMessage(
         icon: Icons.notifications_none_rounded,
-        title: 'Belum ada notifikasi',
-        message: 'Kabar pesanan, pembayaran, dan sewa kolam akan muncul di sini.',
+        title: 'No notifications yet',
+        message: 'Order, payment, and rental updates will appear here.',
       );
     }
     final entries = _entries();

@@ -36,9 +36,9 @@ class AppNotification {
 
 String timeAgo(DateTime d) {
   final diff = DateTime.now().difference(d);
-  if (diff.inMinutes < 1) return 'Baru saja';
-  if (diff.inMinutes < 60) return '${diff.inMinutes} mnt lalu';
-  if (diff.inHours < 24) return '${diff.inHours} jam lalu';
-  if (diff.inDays < 7) return '${diff.inDays} hari lalu';
+  if (diff.inMinutes < 1) return 'Just now';
+  if (diff.inMinutes < 60) return '${diff.inMinutes} min ago';
+  if (diff.inHours < 24) return '${diff.inHours} h ago';
+  if (diff.inDays < 7) return '${diff.inDays} d ago';
   return Fmt.dateLong(d.toIso8601String());
 }

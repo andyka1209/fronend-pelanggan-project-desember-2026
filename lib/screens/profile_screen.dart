@@ -70,9 +70,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
     if (_busy) return;
     final yes = await confirmDialog(
       context,
-      title: 'Keluar dari akun?',
-      message: 'Kamu perlu masuk lagi untuk memesan dan melihat tiket.',
-      confirmLabel: 'Keluar',
+      title: 'Sign out of your account?',
+      message: 'You will need to sign in again to book and view tickets.',
+      confirmLabel: 'Sign out',
       danger: true,
     );
     if (!yes || !mounted) return;
@@ -88,7 +88,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   @override
   Widget build(BuildContext context) {
     final user = AuthService.currentUser;
-    final name = user?.name ?? 'Perenang';
+    final name = user?.name ?? 'Swimmer';
 
     return SkyBackground(
       child: RefreshIndicator(
@@ -153,7 +153,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         Icons.edit_rounded,
                         color: AppColors.pool,
                       ),
-                      tooltip: 'Edit profil',
+                      tooltip: 'Edit profile',
                     ),
                   ],
                 ),
@@ -166,7 +166,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 children: [
                   Expanded(
                     child: _StatCard(
-                      label: 'Tiket aktif',
+                      label: 'Active tickets',
                       value: _activeTickets,
                       icon: Icons.confirmation_number_rounded,
                       onTap: () => widget.onGoTab(3),
@@ -175,7 +175,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   const SizedBox(width: 12),
                   Expanded(
                     child: _StatCard(
-                      label: 'Menunggu bayar',
+                      label: 'Awaiting payment',
                       value: _pendingTickets,
                       icon: Icons.hourglass_bottom_rounded,
                       onTap: () => widget.onGoTab(3),
@@ -193,23 +193,23 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   children: [
                     _MenuRow(
                       icon: Icons.local_activity_outlined,
-                      label: 'Tiket saya',
+                      label: 'My tickets',
                       onTap: () => widget.onGoTab(3),
                     ),
                     _MenuRow(
                       icon: Icons.pool_outlined,
-                      label: 'Sewa kolam',
+                      label: 'Pool rental',
                       onTap: () => widget.onGoTab(2),
                     ),
                     _MenuRow(
                       icon: Icons.notifications_none_rounded,
-                      label: 'Notifikasi',
+                      label: 'Notifications',
                       badge: true,
                       onTap: _openNotifications,
                     ),
                     _MenuRow(
                       icon: Icons.edit_rounded,
-                      label: 'Edit profil',
+                      label: 'Edit profile',
                       onTap: _edit,
                     ),
                   ],
@@ -222,7 +222,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               child: OutlinedButton.icon(
                 onPressed: _busy ? null : _logout,
                 icon: const Icon(Icons.logout_rounded, size: 20),
-                label: Text(_busy ? 'Keluar…' : 'Keluar'),
+                label: Text(_busy ? 'Signing out…' : 'Sign out'),
                 style: OutlinedButton.styleFrom(
                   minimumSize: const Size.fromHeight(54),
                   foregroundColor: AppColors.danger,

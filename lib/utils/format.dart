@@ -89,18 +89,18 @@ class Fmt {
 // Aturan isian; sama dengan aturan backend supaya tidak ditolak di server.
 class Validators {
   static String? name(String? v) =>
-      (v ?? '').trim().length >= 2 ? null : 'Nama minimal 2 karakter';
+      (v ?? '').trim().length >= 2 ? null : 'Name must be at least 2 characters';
 
   static String? email(String? v) =>
       RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch((v ?? '').trim())
       ? null
-      : 'Format email tidak valid';
+      : 'Invalid email format';
 
   static String? phone(String? v) =>
       RegExp(r'^[+]?[0-9\s-]{8,20}$').hasMatch((v ?? '').trim())
       ? null
-      : 'Nomor HP tidak valid (8–20 digit)';
+      : 'Invalid phone number (8–20 digits)';
 
   static String? password(String? v) =>
-      (v ?? '').length >= 8 ? null : 'Password minimal 8 karakter';
+      (v ?? '').length >= 8 ? null : 'Password must be at least 8 characters';
 }

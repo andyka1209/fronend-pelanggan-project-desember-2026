@@ -78,12 +78,12 @@ class ApiService {
     } on TimeoutException {
       throw const ApiException(
         code: 'NETWORK_TIMEOUT',
-        message: 'Koneksi timeout. Periksa jaringan lalu coba lagi.',
+        message: 'Connection timed out. Check your network and try again.',
       );
     } on http.ClientException {
       throw const ApiException(
         code: 'NETWORK_ERROR',
-        message: 'Tidak dapat terhubung ke server.',
+        message: 'Unable to connect to the server.',
       );
     }
   }
@@ -130,7 +130,7 @@ class ApiService {
     }
 
     var code = 'UNKNOWN';
-    var message = 'Terjadi kesalahan. Coba lagi.';
+    var message = 'Something went wrong. Please try again.';
     var fieldErrors = <String, String>{};
 
     if (body is Map<String, dynamic>) {
@@ -184,12 +184,17 @@ class ApiService {
 
   // Sebagian pesan backend berbahasa Inggris -> kita ganti ke Indonesia.
   static const _localMessages = {
-    'INVALID_CREDENTIALS': 'Email atau password salah',
-    'EMAIL_EXISTS': 'Email sudah terdaftar. Silakan masuk.',
-    'ACCOUNT_INACTIVE': 'Akun tidak aktif. Hubungi pengelola kolam.',
-    'TOKEN_REVOKED': 'Sesi berakhir. Silakan masuk kembali.',
-    'UNAUTHORIZED': 'Sesi berakhir. Silakan masuk kembali.',
-    'FORBIDDEN': 'Kamu tidak punya akses ke aksi ini',
-    'RATE_LIMITED': 'Terlalu banyak percobaan. Coba lagi nanti.',
+    'INVALID_CREDENTIALS': 'Incorrect email or password',
+    'EMAIL_EXISTS': 'Email is already registered. Please sign in.',
+    'ACCOUNT_INACTIVE': 'Account is inactive. Contact the pool manager.',
+    'TOKEN_REVOKED': 'Session ended. Please sign in again.',
+    'UNAUTHORIZED': 'Session ended. Please sign in again.',
+    'FORBIDDEN': 'You do not have access to this action',
+    'RATE_LIMITED': 'Too many attempts. Please try again later.',
+    // Midtrans payment: clear messages for customers, technical details stay in the server.
+    'MIDTRANS_CONFIG_MISSING':
+        'Online payment is not configured on the server. Contact the pool manager.',
+    'MIDTRANS_ERROR':
+        'Failed to open the payment page. Please try again in a moment.',
   };
 }

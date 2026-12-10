@@ -8,15 +8,15 @@ import 'app_widgets.dart';
 String ticketStatusLabel(String s) {
   switch (s) {
     case 'paid':
-      return 'Aktif';
+      return 'Active';
     case 'pending':
-      return 'Menunggu bayar';
+      return 'Awaiting payment';
     case 'used':
-      return 'Sudah dipakai';
+      return 'Used';
     case 'expired':
-      return 'Kedaluwarsa';
+      return 'Expired';
     case 'cancelled':
-      return 'Dibatalkan';
+      return 'Cancelled';
     default:
       return s;
   }
@@ -154,12 +154,12 @@ class PassCard extends StatelessWidget {
         ),
       );
       final foot = t.status == 'used' && t.usedAt.isNotEmpty
-          ? 'Dipakai pada ${Fmt.dateTime(t.usedAt)}'
-          : 'No. pesanan ${t.orderCode}';
+          ? 'Used at ${Fmt.dateTime(t.usedAt)}'
+          : 'Order no. ${t.orderCode}';
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('KODE TIKET',
+          const Text('TICKET CODE',
               style: TextStyle(
                   fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 1.2, color: AppColors.textSecondary)),
           const SizedBox(height: 8),
@@ -182,7 +182,7 @@ class PassCard extends StatelessWidget {
             ),
           if (large && onCopy != null) ...[
             const SizedBox(height: 12),
-            GradientButton(label: 'Salin kode', icon: Icons.copy_rounded, onPressed: onCopy),
+            GradientButton(label: 'Copy code', icon: Icons.copy_rounded, onPressed: onCopy),
           ],
           const SizedBox(height: 8),
           Text(foot, style: const TextStyle(fontSize: 12, color: AppColors.textSecondary)),
@@ -199,7 +199,7 @@ class PassCard extends StatelessWidget {
               const Icon(Icons.hourglass_bottom_rounded, size: 18, color: AppColors.warning),
               const SizedBox(width: 8),
               const Expanded(
-                child: Text('Menunggu pembayaran',
+                child: Text('Awaiting payment',
                     style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w800, color: AppColors.ink)),
               ),
               if (t.totalAmount != null)
@@ -209,12 +209,12 @@ class PassCard extends StatelessWidget {
           ),
           if (t.expiresAt != null) ...[
             const SizedBox(height: 4),
-            Text('Bayar sebelum ${Fmt.dateTime(t.expiresAt!.toIso8601String())}',
+            Text('Pay before ${Fmt.dateTime(t.expiresAt!.toIso8601String())}',
                 style: const TextStyle(fontSize: 12, color: AppColors.textSecondary)),
           ],
           if (onPay != null) ...[
             const SizedBox(height: 14),
-            GradientButton(label: 'Lanjut bayar', onPressed: onPay),
+            GradientButton(label: 'Continue to pay', onPressed: onPay),
           ],
         ],
       );
@@ -222,8 +222,8 @@ class PassCard extends StatelessWidget {
 
     return Text(
       t.status == 'expired'
-          ? 'Tiket ini sudah kedaluwarsa dan tidak bisa dipakai.'
-          : 'Tiket ini dibatalkan dan tidak bisa dipakai.',
+          ? 'This ticket has expired and can no longer be used.'
+          : 'This ticket was cancelled and can no longer be used.',
       style: const TextStyle(fontSize: 13, height: 1.4, color: AppColors.textSecondary),
     );
   }

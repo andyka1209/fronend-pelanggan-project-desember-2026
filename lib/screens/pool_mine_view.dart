@@ -71,18 +71,18 @@ class _PoolMineViewState extends State<PoolMineView> {
     if (_error != null) {
       return StateMessage(
         icon: Icons.wifi_off_rounded,
-        title: 'Gagal memuat pengajuan',
+        title: 'Failed to load requests',
         message: _error,
-        actionLabel: 'Coba lagi',
+        actionLabel: 'Try again',
         onAction: _load,
       );
     }
     if (_items.isEmpty) {
       return StateMessage(
         icon: Icons.pool_rounded,
-        title: 'Belum ada pengajuan',
-        message: 'Ajukan sewa kolam untuk acara atau kebutuhan pribadi.',
-        actionLabel: 'Ajukan sewa',
+        title: 'No requests yet',
+        message: 'Request a pool rental for events or private use.',
+        actionLabel: 'Request rental',
         onAction: widget.onRequest,
       );
     }
@@ -142,19 +142,19 @@ class _BookingCardState extends State<_BookingCard> {
     final approved = widget.b.status == 'approved';
     final yes = await confirmDialog(
       context,
-      title: 'Batalkan pengajuan?',
+      title: 'Cancel this request?',
       message: approved
-          ? 'Tagihan yang belum dibayar ikut dibatalkan dan sesi dilepas kembali.'
-          : 'Pengajuan ini akan dibatalkan.',
-      confirmLabel: 'Ya, batalkan',
-      cancelLabel: 'Kembali',
+          ? 'The unpaid invoice will also be cancelled and the session released.'
+          : 'This request will be cancelled.',
+      confirmLabel: 'Yes, cancel',
+      cancelLabel: 'Back',
       danger: true,
     );
     if (!yes || _busy) return;
     setState(() => _busy = true);
     try {
       await PoolService.cancel(widget.b.id);
-      if (mounted) showSnack(context, 'Pengajuan dibatalkan');
+      if (mounted) showSnack(context, 'Request cancelled');
       if (mounted) await widget.onChanged();
     } on ApiException catch (e) {
       if (mounted) showSnack(context, e.displayMessage, error: true);
@@ -193,7 +193,7 @@ class _BookingCardState extends State<_BookingCard> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text('Sewa kolam',
+                        const Text('Pool rental',
                             style: TextStyle(fontSize: 15.5, fontWeight: FontWeight.w800, color: AppColors.ink)),
                         Text(Fmt.dateLong(b.bookingDate),
                             style: const TextStyle(fontSize: 12.5, color: AppColors.textSecondary)),
@@ -204,13 +204,13 @@ class _BookingCardState extends State<_BookingCard> {
                 ],
               ),
               const SizedBox(height: 10),
-              if (b.scheduleName.isNotEmpty) KvRow('Sesi', b.scheduleName),
-              KvRow('Jam', b.timeRange),
-              KvRow('Peserta', '${b.participants} orang'),
-              if (b.notes.isNotEmpty) KvRow('Catatan', b.notes),
-              KvRow('No. pengajuan', b.requestCode),
+              if (b.scheduleName.isNotEmpty) KvRow('Session', b.scheduleName),
+              KvRow('Time', b.timeRange),
+              KvRow('Participants', '${b.participants} people'),
+              if (b.notes.isNotEmpty) KvRow('Notes', b.notes),
+              KvRow('Request no.', b.requestCode),
               const Divider(height: 18, color: AppColors.line),
-              KvRow('Harga sewa', Fmt.rupiah(b.price), strong: true),
+              KvRow('Rental price', Fmt.rupiah(b.price), strong: true),
               const SizedBox(height: 10),
               _footer(b, order, snap),
             ],
@@ -224,7 +224,7 @@ class _BookingCardState extends State<_BookingCard> {
         child: TextButton(
           onPressed: _busy ? null : _cancel,
           style: TextButton.styleFrom(foregroundColor: AppColors.danger),
-          child: const Text('Batalkan pengajuan'),
+          child: const Text('Cancel request'),
         ),
       );
 
@@ -236,7 +236,7 @@ class _BookingCardState extends State<_BookingCard> {
             const InfoBanner(
               tone: BannerTone.info,
               icon: Icons.hourglass_bottom_rounded,
-              text: 'Admin sedang meninjau pengajuanmu. Kamu akan dapat kabar setelah ada keputusan.',
+              text: 'The admin is reviewing your request. You will be notified once a decision is made.',
             ),
             _cancelLink(),
           ],
@@ -244,15 +244,15 @@ class _BookingCardState extends State<_BookingCard> {
       case 'approved':
         if (b.orderId == null) {
           return const InfoBanner(
-              tone: BannerTone.info, icon: Icons.info_outline_rounded, text: 'Disetujui. Tagihan sedang disiapkan.');
+              tone: BannerTone.info, icon: Icons.info_outline_rounded, text: 'Approved. Preparing the invoice.');
         }
         if (snap.connectionState != ConnectionState.done) return const Skeleton(height: 52, radius: 16);
         if (snap.hasError || order == null) {
           return Column(
             children: [
               const InfoBanner(
-                  tone: BannerTone.warning, icon: Icons.wifi_off_rounded, text: 'Status pembayaran belum bisa dimuat.'),
-              TextButton(onPressed: _openOrder, child: const Text('Buka pesanan')),
+                  tone: BannerTone.warning, icon: Icons.wifi_off_rounded, text: 'Payment status could not be loaded.'),
+              TextButton(onPressed: _openOrder, child: const Text('Open order')),
             ],
           );
         }
@@ -260,39 +260,39 @@ class _BookingCardState extends State<_BookingCard> {
           return Column(
             children: [
               const InfoBanner(
-                  tone: BannerTone.success, icon: Icons.check_circle_rounded, text: 'Lunas. Sewa kolam sudah terkonfirmasi.'),
+                  tone: BannerTone.success, icon: Icons.check_circle_rounded, text: 'Paid. Your pool rental is confirmed.'),
               TextButton.icon(
                 onPressed: _openOrder,
                 icon: const Icon(Icons.receipt_long_rounded, size: 18),
-                label: const Text('Lihat struk'),
+                label: const Text('View receipt'),
               ),
             ],
           );
         }
         if (order.isPending) {
-          final until = order.expiresAt == null ? '' : ' Bayar sebelum ${Fmt.dateTime(order.expiresAt!.toIso8601String())}.';
+          final until = order.expiresAt == null ? '' : ' Pay before ${Fmt.dateTime(order.expiresAt!.toIso8601String())}.';
           return Column(
             children: [
-              InfoBanner(tone: BannerTone.warning, icon: Icons.payments_rounded, text: 'Pengajuan disetujui.$until'),
+              InfoBanner(tone: BannerTone.warning, icon: Icons.payments_rounded, text: 'Request approved.$until'),
               const SizedBox(height: 12),
-              GradientButton(label: 'Bayar sekarang', onPressed: _openOrder),
+              GradientButton(label: 'Pay now', onPressed: _openOrder),
               _cancelLink(),
             ],
           );
         }
         return const InfoBanner(
-            tone: BannerTone.neutral, icon: Icons.info_outline_rounded, text: 'Tagihan kedaluwarsa atau dibatalkan.');
+            tone: BannerTone.neutral, icon: Icons.info_outline_rounded, text: 'Invoice expired or cancelled.');
       case 'rejected':
         return InfoBanner(
           tone: BannerTone.danger,
           icon: Icons.cancel_rounded,
-          text: b.rejectionReason.isEmpty ? 'Pengajuan ditolak.' : 'Ditolak: ${b.rejectionReason}',
+          text: b.rejectionReason.isEmpty ? 'Request rejected.' : 'Rejected: ${b.rejectionReason}',
         );
       case 'completed':
-        return const InfoBanner(tone: BannerTone.success, icon: Icons.check_circle_rounded, text: 'Sewa selesai.');
+        return const InfoBanner(tone: BannerTone.success, icon: Icons.check_circle_rounded, text: 'Rental completed.');
       default:
         return const InfoBanner(
-            tone: BannerTone.neutral, icon: Icons.info_outline_rounded, text: 'Pengajuan ini dibatalkan.');
+            tone: BannerTone.neutral, icon: Icons.info_outline_rounded, text: 'This request was cancelled.');
     }
   }
 }

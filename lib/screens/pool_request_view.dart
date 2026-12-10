@@ -110,7 +110,7 @@ class _PoolRequestViewState extends State<PoolRequestView> {
           index: 1,
           child: Row(
             children: [
-              const Expanded(child: SectionTitle('Pilih tanggal')),
+              const Expanded(child: SectionTitle('Pick a date')),
               IconButton(
                 onPressed: _openCalendar,
                 icon: const Icon(Icons.calendar_month_rounded, color: AppColors.pool),
@@ -124,7 +124,7 @@ class _PoolRequestViewState extends State<PoolRequestView> {
         Text(Fmt.dateLong(Fmt.ymd(_date)),
             style: const TextStyle(fontSize: 12.5, color: AppColors.textSecondary)),
         const SizedBox(height: 22),
-        const FadeSlideIn(index: 3, child: SectionTitle('Pilih sesi')),
+        const FadeSlideIn(index: 3, child: SectionTitle('Pick a session')),
         const SizedBox(height: 10),
         FutureBuilder<List<ScheduleItem>>(
           key: ValueKey(Fmt.ymd(_date)),
@@ -140,12 +140,12 @@ class _PoolRequestViewState extends State<PoolRequestView> {
               );
             }
             if (snap.hasError) {
-              return const InfoBanner(icon: Icons.wifi_off_rounded, text: 'Gagal memuat sesi. Pilih tanggal lagi.');
+              return const InfoBanner(icon: Icons.wifi_off_rounded, text: 'Failed to load sessions. Pick a date again.');
             }
             final list = snap.data ?? const <ScheduleItem>[];
             if (list.isEmpty) {
               return const InfoBanner(
-                  icon: Icons.info_outline_rounded, text: 'Tidak ada sesi tersedia di tanggal ini.');
+                  icon: Icons.info_outline_rounded, text: 'No sessions available on this date.');
             }
             return Column(
               children: [
@@ -177,7 +177,7 @@ class _PoolRequestViewState extends State<PoolRequestView> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const SizedBox(height: 14),
-                    const SectionTitle('Jumlah peserta'),
+                    const SectionTitle('Number of participants'),
                     const SizedBox(height: 4),
                     Row(
                       children: [
@@ -196,30 +196,30 @@ class _PoolRequestViewState extends State<PoolRequestView> {
                     Center(
                       child: AnimatedSwitcher(
                         duration: const Duration(milliseconds: 180),
-                        child: Text('$_count orang',
+                        child: Text('$_count people',
                             key: ValueKey(_count),
                             style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.ink)),
                       ),
                     ),
                     const SizedBox(height: 18),
-                    const SectionTitle('Catatan (opsional)'),
+                    const SectionTitle('Notes (optional)'),
                     const SizedBox(height: 10),
                     TextField(
                       controller: _notes,
                       maxLines: 3,
                       maxLength: 500,
-                      decoration: const InputDecoration(hintText: 'Contoh: acara ulang tahun, gathering kantor…'),
+                      decoration: const InputDecoration(hintText: 'e.g. birthday party, office gathering…'),
                     ),
                     const SizedBox(height: 10),
                     SoftCard(
                       padding: const EdgeInsets.fromLTRB(18, 12, 18, 12),
                       child: Column(
                         children: [
-                          KvRow('Tanggal', Fmt.dateLong(Fmt.ymd(_date))),
-                          KvRow('Sesi', '${s.name} · ${Fmt.time(s.startTime)}–${Fmt.time(s.endTime)}'),
-                          KvRow('Peserta', '$_count orang'),
+                          KvRow('Date', Fmt.dateLong(Fmt.ymd(_date))),
+                          KvRow('Session', '${s.name} · ${Fmt.time(s.startTime)}–${Fmt.time(s.endTime)}'),
+                          KvRow('Participants', '$_count people'),
                           const Divider(height: 18, color: AppColors.line),
-                          KvRow('Harga sewa', Fmt.rupiah(s.rentalPrice), strong: true),
+                          KvRow('Rental price', Fmt.rupiah(s.rentalPrice), strong: true),
                         ],
                       ),
                     ),
@@ -229,14 +229,14 @@ class _PoolRequestViewState extends State<PoolRequestView> {
         ),
         AuthError(_error),
         GradientButton(
-          label: 'Ajukan sewa',
+          label: 'Request rental',
           icon: Icons.send_rounded,
           loading: _busy,
           onPressed: s == null ? null : _submit,
         ),
         const SizedBox(height: 10),
         const Text(
-          'Pengajuan ditinjau admin dulu. Pembayaran baru dibuka setelah disetujui.',
+          'The request is reviewed by the admin first. Payment opens only after approval.',
           textAlign: TextAlign.center,
           style: TextStyle(fontSize: 12.5, height: 1.4, color: AppColors.textSecondary),
         ),
@@ -286,11 +286,11 @@ class _Flow extends StatelessWidget {
         children: [
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: [_step(1, 'Ajukan sesi'), _line(), _step(2, 'Disetujui admin'), _line(), _step(3, 'Bayar')],
+            children: [_step(1, 'Request session'), _line(), _step(2, 'Approved by admin'), _line(), _step(3, 'Pay')],
           ),
           const SizedBox(height: 12),
           const Text(
-            'Harga sewa berlaku untuk seluruh kolam per sesi, berapa pun jumlah pesertanya.',
+            'The rental price covers the whole pool per session, regardless of the number of participants.',
             textAlign: TextAlign.center,
             style: TextStyle(fontSize: 12.5, height: 1.4, color: AppColors.textSecondary),
           ),
@@ -309,8 +309,8 @@ class _SlotTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final reason = s.rentalPrice <= 0
-        ? 'Tidak disewakan'
-        : (s.booked > 0 ? 'Sudah ada tiket terjual' : null);
+        ? 'Not available for rental'
+        : (s.booked > 0 ? 'Tickets already sold' : null);
     final ok = reason == null;
     return Opacity(
       opacity: ok ? 1 : 0.55,
@@ -350,7 +350,7 @@ class _SlotTile extends StatelessWidget {
                     Text(s.name,
                         style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: AppColors.ink)),
                     const SizedBox(height: 3),
-                    Text(ok ? 'Seluruh kolam · kapasitas ${s.capacity}' : reason,
+                    Text(ok ? 'Whole pool · capacity ${s.capacity}' : reason,
                         style: TextStyle(
                           fontSize: 12.5,
                           fontWeight: ok ? FontWeight.w500 : FontWeight.w700,

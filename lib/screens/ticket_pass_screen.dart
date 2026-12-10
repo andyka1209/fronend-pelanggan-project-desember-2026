@@ -16,7 +16,7 @@ class TicketPassScreen extends StatelessWidget {
 
   Future<void> _copy(BuildContext context) async {
     await Clipboard.setData(ClipboardData(text: ticket.code!));
-    if (context.mounted) showSnack(context, 'Kode tiket disalin');
+    if (context.mounted) showSnack(context, 'Ticket code copied');
   }
 
   void _openOrder(BuildContext context) {
@@ -27,9 +27,9 @@ class TicketPassScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = ticket;
     final hint = t.status == 'paid'
-        ? 'Tunjukkan kode ini kepada petugas di pintu masuk. Kode hanya berlaku sekali, pada tanggal dan sesi di atas.'
+        ? 'Show this code to the staff at the entrance. The code works once only, on the date and session above.'
         : t.status == 'used'
-            ? 'Tiket ini sudah dipakai dan tidak bisa digunakan lagi.'
+            ? 'This ticket has already been used and cannot be used again.'
             : null;
 
     return Scaffold(
@@ -44,7 +44,7 @@ class TicketPassScreen extends StatelessWidget {
                   children: [
                     Pressable(
                       scale: 0.9,
-                      semanticLabel: 'Kembali',
+                      semanticLabel: 'Back',
                       onTap: () => Navigator.of(context).pop(),
                       child: Container(
                         width: 44,
@@ -58,7 +58,7 @@ class TicketPassScreen extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(width: 12),
-                    const Text('Tiket digital',
+                    const Text('Digital ticket',
                         style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: AppColors.ink)),
                   ],
                 ),
@@ -95,7 +95,7 @@ class TicketPassScreen extends StatelessWidget {
                             child: TextButton.icon(
                               onPressed: () => _openOrder(context),
                               icon: const Icon(Icons.receipt_long_rounded, size: 18),
-                              label: const Text('Lihat struk'),
+                              label: const Text('View receipt'),
                             ),
                           ),
                         ),

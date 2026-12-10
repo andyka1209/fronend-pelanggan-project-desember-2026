@@ -132,7 +132,7 @@ class _OrderScreenState extends State<OrderScreen> with WidgetsBindingObserver {
       if (!opened) {
         showSnack(
           context,
-          'Halaman pembayaran belum terbuka. Coba lagi.',
+          'The payment page did not open yet. Try again.',
           error: true,
         );
       }
@@ -142,7 +142,7 @@ class _OrderScreenState extends State<OrderScreen> with WidgetsBindingObserver {
       if (mounted) {
         showSnack(
           context,
-          'Halaman pembayaran belum terbuka. Coba lagi.',
+          'The payment page did not open yet. Try again.',
           error: true,
         );
       }
@@ -156,10 +156,10 @@ class _OrderScreenState extends State<OrderScreen> with WidgetsBindingObserver {
     return Scaffold(
       backgroundColor: AppColors.mist,
       appBar: AppBar(
-        title: const Text('Pesanan'),
+        title: const Text('Order'),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 18),
-          tooltip: 'Kembali',
+          tooltip: 'Back',
           onPressed: () => Navigator.of(context).pop(),
         ),
       ),
@@ -180,9 +180,9 @@ class _OrderScreenState extends State<OrderScreen> with WidgetsBindingObserver {
     if (order == null) {
       return StateMessage(
         icon: Icons.receipt_long_rounded,
-        title: 'Pesanan tidak dapat dimuat',
+        title: 'Unable to load order',
         message: _error,
-        actionLabel: 'Coba lagi',
+        actionLabel: 'Try again',
         onAction: _load,
       );
     }
@@ -206,21 +206,21 @@ class _OrderScreenState extends State<OrderScreen> with WidgetsBindingObserver {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  KvRow('Kode pesanan', order.orderCode),
-                  KvRow('Tiket', order.itemName),
+                  KvRow('Order code', order.orderCode),
+                  KvRow('Ticket', order.itemName),
                   if (order.visitDate.isNotEmpty)
-                    KvRow(order.isRental ? 'Tanggal sewa' : 'Kunjungan', Fmt.dateLong(order.visitDate)),
+                    KvRow(order.isRental ? 'Rental date' : 'Visit', Fmt.dateLong(order.visitDate)),
                   if (order.isRental && order.startTime.isNotEmpty)
-                    KvRow('Jam', '${Fmt.time(order.startTime)} – ${Fmt.time(order.endTime)}'),
-                  if (!order.isRental) KvRow('Jumlah', '${order.quantity} × ${Fmt.rupiah(order.unitPrice)}'),
+                    KvRow('Time', '${Fmt.time(order.startTime)} – ${Fmt.time(order.endTime)}'),
+                  if (!order.isRental) KvRow('Quantity', '${order.quantity} × ${Fmt.rupiah(order.unitPrice)}'),
                   if (order.unitPrice > 0 && !order.isRental)
-                    KvRow('Harga satuan', Fmt.rupiah(order.unitPrice)),
+                    KvRow('Unit price', Fmt.rupiah(order.unitPrice)),
                   const Divider(height: 20, color: AppColors.line),
                   KvRow('Total', Fmt.rupiah(order.totalAmount), strong: true),
                   if (order.expiresAt != null && order.isPending)
-                    KvRow('Batas bayar', Fmt.dateTime(order.expiresAt)),
+                    KvRow('Pay before', Fmt.dateTime(order.expiresAt)),
                   if (order.payment != null)
-                    KvRow('Pembayaran', order.payment!.methodLabel),
+                    KvRow('Payment', order.payment!.methodLabel),
                 ],
               ),
             ),
@@ -233,7 +233,7 @@ class _OrderScreenState extends State<OrderScreen> with WidgetsBindingObserver {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const SectionTitle('Kode tiket'),
+                    const SectionTitle('Ticket code'),
                     const SizedBox(height: 10),
                     for (final t in order.tickets)
                       Padding(
@@ -270,7 +270,7 @@ class _OrderScreenState extends State<OrderScreen> with WidgetsBindingObserver {
             FadeSlideIn(
               index: 3,
               child: GradientButton(
-                label: 'Bayar sekarang',
+                label: 'Pay now',
                 icon: Icons.payments_rounded,
                 loading: _opening,
                 onPressed: _payNow,
@@ -279,13 +279,13 @@ class _OrderScreenState extends State<OrderScreen> with WidgetsBindingObserver {
             const SizedBox(height: 10),
             TextButton(
               onPressed: _refresh,
-              child: const Text('Periksa status'),
+              child: const Text('Check status'),
             ),
           ],
           const SizedBox(height: 12),
           const Text(
-            'Status diperbarui otomatis setiap 4 detik dan saat aplikasi dibuka kembali. '
-            'Pembayaran dikonfirmasi melalui webhook Midtrans, jadi bisa perlu beberapa saat.',
+            'Status refreshes automatically every 4 seconds and whenever the app is reopened. '
+            'Payment is confirmed via the Midtrans webhook, so it may take a moment.',
             textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: 12,
@@ -314,10 +314,10 @@ class _StatusCard extends StatelessWidget {
         ? Icons.hourglass_bottom_rounded
         : Icons.info_rounded;
     final message = paid
-        ? (order.isRental ? 'Sewa kolam kamu sudah terkonfirmasi.' : 'Tunjukkan kode tiket di pintu masuk.')
+        ? (order.isRental ? 'Your pool rental is confirmed.' : 'Show the ticket code at the entrance.')
         : pending
-        ? 'Menunggu pembayaran. Kuota ditahan sampai batas waktu.'
-        : 'Pesanan ${statusLabel(order.status).toLowerCase()}.';
+        ? 'Waiting for payment. The quota is held until the deadline.'
+        : 'Order ${statusLabel(order.status).toLowerCase()}.';
 
     return SoftCard(
       gradient: paid ? null : AppColors.brand,

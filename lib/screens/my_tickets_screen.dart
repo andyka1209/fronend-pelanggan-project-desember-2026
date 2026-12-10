@@ -23,12 +23,12 @@ class MyTicketsScreen extends StatefulWidget {
 
 class _MyTicketsScreenState extends State<MyTicketsScreen> {
   static const _filters = <(String, String?)>[
-    ('Aktif', 'paid'),
-    ('Menunggu', 'pending'),
-    ('Terpakai', 'used'),
-    ('Kedaluwarsa', 'expired'),
-    ('Dibatalkan', 'cancelled'),
-    ('Semua', null),
+    ('Active', 'paid'),
+    ('Awaiting', 'pending'),
+    ('Used', 'used'),
+    ('Expired', 'expired'),
+    ('Cancelled', 'cancelled'),
+    ('All', null),
   ];
   static const _limit = 10;
 
@@ -112,7 +112,7 @@ class _MyTicketsScreenState extends State<MyTicketsScreen> {
 
   Future<void> _copy(String code) async {
     await Clipboard.setData(ClipboardData(text: code));
-    if (mounted) showSnack(context, 'Kode tiket disalin');
+    if (mounted) showSnack(context, 'Ticket code copied');
   }
 
   Future<void> _open(MyTicket t, {bool order = false}) async {
@@ -127,17 +127,17 @@ class _MyTicketsScreenState extends State<MyTicketsScreen> {
   String get _emptyTitle {
     switch (_filters[_filter].$2) {
       case 'paid':
-        return 'Belum ada tiket aktif';
+        return 'No active tickets yet';
       case 'pending':
-        return 'Tidak ada pesanan menunggu bayar';
+        return 'No orders awaiting payment';
       case 'used':
-        return 'Belum ada tiket yang dipakai';
+        return 'No tickets used yet';
       case 'expired':
-        return 'Tidak ada tiket kedaluwarsa';
+        return 'No expired tickets';
       case 'cancelled':
-        return 'Tidak ada pesanan dibatalkan';
+        return 'No cancelled orders';
       default:
-        return 'Belum ada riwayat';
+        return 'No history yet';
     }
   }
 
@@ -155,10 +155,10 @@ class _MyTicketsScreenState extends State<MyTicketsScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Tiket Saya',
+                    Text('My Tickets',
                         style: TextStyle(fontSize: 28, fontWeight: FontWeight.w800, color: AppColors.ink)),
                     SizedBox(height: 2),
-                    Text('Kode tiket dan riwayat pesananmu.',
+                    Text('Your ticket codes and booking history.',
                         style: TextStyle(fontSize: 13.5, color: AppColors.textSecondary)),
                   ],
                 ),
@@ -208,9 +208,9 @@ class _MyTicketsScreenState extends State<MyTicketsScreen> {
     if (_error != null) {
       return StateMessage(
         icon: Icons.wifi_off_rounded,
-        title: 'Gagal memuat tiket',
+        title: 'Failed to load tickets',
         message: _error,
-        actionLabel: 'Coba lagi',
+        actionLabel: 'Try again',
         onAction: () => _load(reset: true),
       );
     }
@@ -219,8 +219,8 @@ class _MyTicketsScreenState extends State<MyTicketsScreen> {
       return StateMessage(
         icon: Icons.local_activity_outlined,
         title: _emptyTitle,
-        message: canBuy ? 'Beli tiket untuk mulai berenang.' : null,
-        actionLabel: canBuy ? 'Beli tiket' : null,
+        message: canBuy ? 'Buy a ticket to start swimming.' : null,
+        actionLabel: canBuy ? 'Buy tickets' : null,
         onAction: () => widget.onGoTab(1),
       );
     }
